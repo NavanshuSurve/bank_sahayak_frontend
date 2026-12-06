@@ -630,6 +630,14 @@ export default function App() {
   const handleSendMessage = async messageText => {
     const clean = messageText.trim().slice(0, 2000);
     if (!clean) return;
+
+    // Multi-turn context for the stateless chat API. Only user/assistant
+    // text is sent; tool payloads and approval secrets are never included.
+    const history = messages
+      .filter(m => m.text)
+      .slice(-CONFIG.chatHistoryTurns)
+      .map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.text }));
+
     setMessages(prev => [...prev, { role: 'user', text: clean }]);
 
     if (isDemo) {
@@ -650,6 +658,7 @@ export default function App() {
         token,
         body: {
           message: clean,
+          history,
           ...(language && language !== 'auto' ? { language } : {}),
         },
       });
@@ -681,6 +690,13 @@ export default function App() {
     const fd = new FormData();
     fd.append('audio', blob, `recording.${ext}`);
     if (language && language !== 'auto') fd.append('language', language);
+    if (voiceMode !== 'transcribe') {
+      const history = messages
+        .filter(m => m.text)
+        .slice(-CONFIG.chatHistoryTurns)
+        .map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.text }));
+      if (history.length) fd.append('history', JSON.stringify(history));
+    }
 
     setVoiceBusy(true);
     try {
@@ -1248,6 +1264,20 @@ export default function App() {
                 showToast('Conversation cleared.');
               }}
               onNavigate={navigate}
+              onApprovalComplete={result => {
+                showToast(
+                  result?.status === 'EXECUTED'
+                    ? 'Operation completed.'
+                    : `Approval ${result?.status || 'finished'}.`
+                );
+                if (!isDemo) {
+                  loadLiveData({
+                    cardsPage: cards.page,
+                    loansPage: loans.page,
+                    requestsPage: serviceRequests.page,
+                  });
+                }
+              }}
             />
           </div>
         </div>

@@ -28,3 +28,30 @@
 .msg-text .msg-table-wrap:last-child{margin-bottom:0}
 .speak-button{margin-top:6px;display:inline-flex;align-items:center;gap:5px}
 .speak-button svg{width:13px;height:13px}
+
+/* Human-in-the-loop approval box rendered inside the assistant chat. */
+.approval-box{border:1px solid #dbe8e1;border-radius:10px;margin-top:10px;background:#fff;padding:12px;display:flex;flex-direction:column;gap:10px;font-size:10px}
+.approval-head{display:flex;align-items:center;gap:7px;font-size:10px;color:var(--navy)}
+.approval-head svg{width:14px;height:14px;color:var(--teal)}
+.approval-head .pill{margin-left:auto}
+.approval-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.approval-details{margin:0;display:flex;flex-direction:column;gap:6px}
+.approval-details>div{display:flex;justify-content:space-between;gap:14px;line-height:1.5}
+.approval-details dt{color:var(--muted)}
+.approval-details dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
+.approval-box .notice{padding:9px 10px;font-size:9px}
+.approval-box .notice p{margin:0}
+.approval-otp-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.approval-otp-row .button{min-height:30px;padding:6px 10px;font-size:10px}
+.approval-field{display:flex;flex-direction:column;gap:4px}
+.approval-field span{font-size:9px;font-weight:600;color:var(--muted)}
+.approval-field input{border:1px solid #dce5e9;border-radius:7px;min-height:32px;padding:6px 8px;font-size:11px;color:var(--text)}
+.approval-actions{display:flex;justify-content:flex-end;gap:6px}
+.approval-actions .button{min-height:31px;padding:6px 11px;font-size:10px}
+.approval-note{font-size:9px;color:var(--muted);line-height:1.6;margin:0}
+.approval-result{border-top:1px solid var(--line);padding-top:9px;display:flex;flex-direction:column;gap:5px}
+.approval-result>strong{font-size:10px}
+.approval-result p{margin:0;font-size:10px;line-height:1.6}
+.approval-receipt-row{display:flex;justify-content:space-between;gap:12px;font-size:9px;color:var(--muted)}
+.approval-receipt-row strong{color:var(--text);font-weight:600;text-align:right;overflow-wrap:anywhere}
+.approval-summary{background:#f5faf7;border-radius:7px;padding:8px;color:#3c5c4c!important}

@@ -1,19 +1,35 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Icon, StatusPill } from './Icon.jsx';
 import { MessageText } from './MessageText.jsx';
+import { ApprovalBox } from './ApprovalBox.jsx';
 import { CONFIG } from '../config.js';
 import { useVoiceRecorder } from '../hooks/useVoiceRecorder.js';
 import { apiRequestBlob } from '../api/client.js';
 import { dateText, isCreditType, money, t } from '../utils/format.js';
 
-function ToolResultCard({ toolResult, hideBalances, onNavigate }) {
+function ToolResultCard({ toolResult, hideBalances, onNavigate, token, language, onApprovalComplete }) {
   const { tool, data = {} } = toolResult;
   if (data.error) {
     return (
       <div className="message-result">
         <div className="result-label">{tool}</div>
-        <div className="result-body small muted">{data.error}</div>
+        <div className="result-body small muted">
+          {data.error}
+          {data.hint ? ` ${data.hint}` : ''}
+        </div>
       </div>
+    );
+  }
+
+  // ai/tools/write_operations.py -> { status: "pending_approval", approval_id, ... }
+  if (data.status === 'pending_approval' && data.approval_id) {
+    return (
+      <ApprovalBox
+        approvalId={data.approval_id}
+        token={token}
+        language={language}
+        onComplete={onApprovalComplete}
+      />
     );
   }
 
@@ -245,6 +261,7 @@ export function AssistantPanel({
   onUploadVoice,
   onClearChat,
   onNavigate,
+  onApprovalComplete,
 }) {
   const [draft, setDraft] = useState('');
   const [audioPlaying, setAudioPlaying] = useState(false);
@@ -556,6 +573,9 @@ export function AssistantPanel({
                         toolResult={tr}
                         hideBalances={hideBalances}
                         onNavigate={onNavigate}
+                        token={token}
+                        language={language}
+                        onApprovalComplete={onApprovalComplete}
                       />
                     ))}
                 </div>
@@ -691,7 +711,7 @@ export function AssistantPanel({
 
           <div className="assistant-footnote">
             <Icon name="lock" />
-            Read-only AI tools · Private local voice STT
+            Writes need your approval · Private local voice STT
           </div>
         </div>
       </aside>

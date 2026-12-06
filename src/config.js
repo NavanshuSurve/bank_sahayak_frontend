@@ -1,6 +1,7 @@
 export const CONFIG = Object.freeze({
   apiBaseUrl: '',
   requestTimeoutMs: 25000,
+  chatHistoryTurns: 12,
   voice: {
     maxPreviewSeconds: 30,
     acceptedMimeTypes: ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4'],
@@ -32,6 +33,11 @@ export const CONFIG = Object.freeze({
     serviceRequestDetail: ticket => `/api/service-requests/${encodeURIComponent(ticket)}/`,
     serviceRequestCreate: '/api/service-requests/',
     aiChat: '/api/ai/chat/',
+    approvalDetail: id => `/api/approvals/${encodeURIComponent(id)}/`,
+    approvalOtp: id => `/api/approvals/${encodeURIComponent(id)}/otp/`,
+    approvalApprove: id => `/api/approvals/${encodeURIComponent(id)}/approve/`,
+    approvalDeny: id => `/api/approvals/${encodeURIComponent(id)}/deny/`,
+    approvalSummary: '/api/ai/approval-summary/',
     voiceTranscribe: '/api/voice/transcribe/',
     voiceChat: '/api/voice/chat/',
     speak: '/api/voice/speak/',
